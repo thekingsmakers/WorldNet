@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kingsmaker Tools – Passwords, QR, URL Shortener</title>
+  <meta name="description" content="Modern, responsive tools: Password Generator, QR Code Generator, and URL Shortener. Created by The Kingsmaker @thekingsmakers.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta name="theme-color" content="#0ea5e9">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Kingsmaker Tools – Passwords, QR, URL Shortener">
+  <meta property="og:description" content="Generate secure passwords, stylish QR codes, and short URLs. Fast, free, and mobile-friendly.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://your-github-username.github.io/your-repo/">
+  <meta property="og:image" content="https://your-github-username.github.io/your-repo/assets/favicon.svg">
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Kingsmaker Tools – Passwords, QR, URL Shortener">
+  <meta name="twitter:site" content="@thekingsmakers">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#0ea5e9',
+              dark: '#0284c7'
+            }
+          },
+          boxShadow: {
+            soft: '0 10px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1)'
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- QR Code Styling -->
+  <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+  <style>
+    /* Smooth section reveal */
+    .reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="bg-white text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen">
+  <!-- Header / Navbar -->
+  <header class="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-white/70 bg-white/90 dark:bg-slate-900/80 border-b border-slate-200/60 dark:border-slate-700/50">
+    <div class="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2 font-semibold">
+        <img src="assets/favicon.svg" alt="Kingsmaker" class="w-6 h-6">
+        <span>Kingsmaker Tools</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#passwords" class="hover:text-brand">Passwords</a>
+        <a href="#qr" class="hover:text-brand">QR Codes</a>
+        <a href="#shortener" class="hover:text-brand">URL Shortener</a>
+        <a href="#about" class="hover:text-brand">About</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <div class="hidden lg:flex items-center gap-2 text-xs text-slate-500">
+          <span>Created by</span>
+          <strong class="text-slate-700 dark:text-slate-200">The Kingsmaker @thekingsmakers</strong>
+          <span>•</span>
+          <a class="text-brand hover:underline" href="https://twitter.com/thekingsmakers" target="_blank" rel="noopener">Twitter</a>
+          <span>•</span>
+          <a class="text-brand hover:underline" href="https://thekingsmakers.org" target="_blank" rel="noopener">Website</a>
+        </div>
+        <button id="themeToggle" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Toggle dark mode">
+          <i data-lucide="moon"></i>
+        </button>
+        <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700" aria-label="Open menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="md:hidden hidden border-t border-slate-200 dark:border-slate-800">
+      <div class="mx-auto max-w-6xl px-4 py-3 flex flex-col gap-3 text-sm">
+        <a href="#passwords" class="hover:text-brand">Passwords</a>
+        <a href="#qr" class="hover:text-brand">QR Codes</a>
+        <a href="#shortener" class="hover:text-brand">URL Shortener</a>
+        <a href="#about" class="hover:text-brand">About</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="bg-gradient-to-b from-sky-50 to-white dark:from-slate-900 dark:to-slate-900/40">
+    <div class="mx-auto max-w-6xl px-4 py-16 md:py-20 grid md:grid-cols-2 gap-8 items-center">
+      <div class="reveal">
+        <h1 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">Generate secure passwords, beautiful QR codes, and short links</h1>
+        <p class="text-slate-600 dark:text-slate-300 mb-6">All-in-one, privacy-friendly utilities. No sign-up. Works entirely in your browser. Created by The Kingsmaker @thekingsmakers.</p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#passwords" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand text-white hover:bg-brand-dark shadow-soft">
+            <i data-lucide="shield"></i>
+            <span>Password Generator</span>
+          </a>
+          <a href="#qr" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <i data-lucide="qr-code"></i>
+            <span>QR Codes</span>
+          </a>
+          <a href="#shortener" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <i data-lucide="link-2"></i>
+            <span>URL Shortener</span>
+          </a>
+        </div>
+      </div>
+      <div class="reveal md:justify-self-end">
+        <div class="relative">
+          <div class="absolute -inset-4 bg-brand/20 blur-2xl rounded-3xl -z-10"></div>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-white/60 dark:bg-slate-800/60 backdrop-blur shadow-soft">
+            <div class="grid grid-cols-3 gap-4">
+              <div class="h-24 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600"></div>
+              <div class="h-24 rounded-xl bg-gradient-to-br from-emerald-400 to-green-600"></div>
+              <div class="h-24 rounded-xl bg-gradient-to-br from-fuchsia-400 to-purple-600"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Password Generator -->
+  <section id="passwords" class="py-16">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="reveal mb-8">
+        <h2 class="text-2xl md:text-3xl font-bold mb-2">Password Generator</h2>
+        <p class="text-slate-600 dark:text-slate-300">Customize length and character sets. Copy with one click.</p>
+      </div>
+
+      <div class="reveal grid md:grid-cols-2 gap-6">
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-white dark:bg-slate-800 shadow-soft">
+          <div class="mb-4">
+            <label for="pwLength" class="block text-sm font-medium mb-2">Length: <span id="pwLenVal" class="font-semibold">16</span></label>
+            <input id="pwLength" type="range" min="6" max="64" value="16" class="w-full accent-brand">
+          </div>
+          <div class="grid grid-cols-2 gap-3 mb-4 text-sm">
+            <label class="flex items-center gap-2"><input id="pwUpper" type="checkbox" class="accent-brand" checked>Uppercase</label>
+            <label class="flex items-center gap-2"><input id="pwLower" type="checkbox" class="accent-brand" checked>Lowercase</label>
+            <label class="flex items-center gap-2"><input id="pwNums" type="checkbox" class="accent-brand" checked>Numbers</label>
+            <label class="flex items-center gap-2"><input id="pwSyms" type="checkbox" class="accent-brand">Symbols</label>
+          </div>
+          <div class="flex gap-3">
+            <button id="genPassword" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand text-white hover:bg-brand-dark"><i data-lucide="wand-2"></i>Generate</button>
+            <button id="copyPassword" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700"><i data-lucide="clipboard"></i>Copy</button>
+          </div>
+        </div>
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-white dark:bg-slate-800 shadow-soft">
+          <label class="block text-sm font-medium mb-2">Password</label>
+          <div class="relative">
+            <input id="pwOutput" type="text" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-3 py-3 pr-24" readonly>
+            <div class="absolute inset-y-0 right-2 flex items-center gap-2">
+              <span id="pwStrength" class="text-xs px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-700">Strength</span>
+              <button id="revealPassword" class="p-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-700" aria-label="Reveal"><i data-lucide="eye"></i></button>
+            </div>
+          </div>
+          <p id="pwHints" class="mt-3 text-xs text-slate-500"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QR Code Generator -->
+  <section id="qr" class="py-16 bg-slate-50 dark:bg-slate-800/30">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="reveal mb-8">
+        <h2 class="text-2xl md:text-3xl font-bold mb-2">QR Code Generator</h2>
+        <p class="text-slate-600 dark:text-slate-300">Create downloadable, colored QR codes with optional logo.</p>
+      </div>
+
+      <div class="reveal grid lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-white dark:bg-slate-800 shadow-soft">
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium mb-2">Type</label>
+              <select id="qrType" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-3 py-2">
+                <option value="text" selected>Text / URL</option>
+                <option value="email">Email</option>
+                <option value="phone">Phone</option>
+                <option value="sms">SMS</option>
+                <option value="wifi">WiFi</option>
+                <option value="vcard">vCard</option>
+                <option value="geo">Geo</option>
+                <option value="event">Event</option>
+                <option value="custom">Custom Card</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-sm font-medium mb-2">Foreground</label>
+                <input id="qrColor" type="color" value="#0f172a" class="w-full h-10 rounded">
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-2">Background</label>
+                <input id="qrBgColor" type="color" value="#ffffff" class="w-full h-10 rounded">
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">Size</label>
+              <input id="qrSize" type="range" min="160" max="512" value="280" class="w-full accent-brand">
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">Logo URL (optional)</label>
+              <input id="qrLogo" type="url" placeholder="https://.../logo.png" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-3 py-2">
+            </div>
+          </div>
+
+          <div id="qrFormArea" class="mt-4 space-y-4">
+            <div class="qr-form" data-qrtype="text">
+              <label class="block text-sm font-medium mb-2">Text or URL</label>
+              <input id="qrText" type="text" placeholder="https://example.com or any text" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-3 py-2">
+            </div>
+
+            <div class="qr-form hidden" data-qrtype="email">
+              <div class="grid md:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-sm font-medium mb-2">Email</label>
+                  <input id="emailAddr" type="email" placeholder="user@example.com" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-3 py-2">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-2">Subject</label>
+                  <input id="emailSubject" type="text" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-3 py-2">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-2">Body</label>
+                  <input id="emailBody" type="text" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-3 py-2">
+                </div>
+              </div>
+            </div>
+
+            <div class="qr-form hidden" data-qrtype="phone">
+              <label class="block text-sm font-medium mb-2">Phone number</label>
+              <input id="phoneNumber" type="tel" placeholder="+123456789" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-3 py-2">
+            </div>
+
+            <div class="qr-form hidden" data-qrtype="sms">
+              <div class="grid md:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-sm font-medium mb-2">Phone number</label>
+                  <input id="smsNumber" type="tel" placeholder="+123456789" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-3 py-2">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-2">Message</label>
+                  <input id="smsMessage" type="text" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-3 py-2">
+                </div>
+              </div>
+            </div>
+
+            <div class="qr-form hidden" data-qrtype="wifi">
+              <div class="grid md:grid-cols-4 gap-3">
+                <div class="md:col-span-2">
+                  <label class="block text-sm font-medium mb-2">SSID</label>
+                  <input id="wifiSsid" type="text" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-3 py-2">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-2">Security</label>
+                  <select id="wifiEnc" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-3 py-2">
+                    <option value="WPA" selected>WPA/WPA2</option>
+                    <option value="WEP">WEP</option>
+                    <option value="nopass">None</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-2">Password</label>
+                  <input id="wifiPass" type="text" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-3 py-2">
+                </div>
+              </div>
+              <label class="inline-flex items-center gap-2 mt-2 text-sm"><input id="wifiHidden" type="checkbox" class="accent-brand">Hidden network</label>
+            </div>
+
+            <div class="qr-form hidden" data-qrtype="vcard">
+              <div class="grid md:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-sm font-medium mb-2">Name</label>
+                  <input id="vName" type="text" placeholder="Full Name" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-3 py-2">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-2">Phone</label>
+                  <input id="vPhone" type="tel" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-3 py-2">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-2">Email</label>
+                  <input id="vEmail" type="email" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-3 py-2">
+                </div>
+                <div class="md:col-span-2">
+                  <label class="block text-sm font-medium mb-2">Address</label>
+                  <input id="vAddr" type="text" placeholder="Street, City, Country" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-3 py-2">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-2">Organization</label>
+                  <input id="vOrg" type="text" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-3 py-2">
+                </div>
+                <div class="md:col-span-3">
+                  <label class="block text-sm font-medium mb-2">Note</label>
+                  <input id="vNote" type="text" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-3 py-2">
+                </div>
+              </div>
+            </div>
+
+            <div class="qr-form hidden" data-qrtype="geo">
+              <div class="grid md:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-sm font-medium mb-2">Latitude</label>
+                  <input id="geoLat" type="text" placeholder="37.7749" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-3 py-2">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-2">Longitude</label>
+                  <input id="geoLng" type="text" placeholder="-122.4194" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-3 py-2">
+                </div>
+              </div>
+            </div>
+
+            <div class="qr-form hidden" data-qrtype="event">
+              <div class="grid md:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-sm font-medium mb-2">Summary</label>
+                  <input id="evtSummary" type="text" placeholder="Meeting" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-3 py-2">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-2">Location</label>
+                  <input id="evtLocation" type="text" placeholder="Office" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-3 py-2">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-2">Start</label>
+                  <input id="evtStart" type="datetime-local" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-3 py-2">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-2">End</label>
+                  <input id="evtEnd" type="datetime-local" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-3 py-2">
+                </div>
+              </div>
+            </div>
+
+            <div class="qr-form hidden" data-qrtype="custom">
+              <div class="grid md:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-sm font-medium mb-2">Title</label>
+                  <input id="cTitle" type="text" placeholder="My Contact Card" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-3 py-2">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-2">Subtitle</label>
+                  <input id="cSubtitle" type="text" placeholder="Tap to save" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-3 py-2">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-2">Accent</label>
+                  <input id="cAccent" type="color" value="#0ea5e9" class="w-full h-10 rounded">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-2">Logo URL</label>
+                  <input id="cLogo" type="url" placeholder="https://.../logo.png" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-3 py-2">
+                </div>
+              </div>
+              <div class="mt-3">
+                <div class="flex items-center justify-between mb-2">
+                  <label class="block text-sm font-medium">Fields</label>
+                  <div class="flex gap-2">
+                    <input id="cFieldLabel" type="text" placeholder="Label" class="w-32 rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-2 py-2">
+                    <input id="cFieldValue" type="text" placeholder="Value" class="w-48 rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-2 py-2">
+                    <button id="addCField" class="px-3 py-2 rounded-lg bg-brand text-white hover:bg-brand-dark">Add</button>
+                  </div>
+                </div>
+                <ul id="cFields" class="space-y-2"></ul>
+              </div>
+              <p class="text-xs text-slate-500 mt-2">Scanning opens a beautiful card at /viewer.html with your data.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-3 mt-4">
+            <button id="makeQR" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand text-white hover:bg-brand-dark"><i data-lucide="qr-code"></i>Generate</button>
+            <button id="downloadQR" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700"><i data-lucide="download"></i>Download</button>
+          </div>
+        </div>
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-white dark:bg-slate-800 shadow-soft flex items-center justify-center">
+          <div id="qrCanvas" class="w-full flex items-center justify-center"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- URL Shortener -->
+  <section id="shortener" class="py-16">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="reveal mb-8">
+        <h2 class="text-2xl md:text-3xl font-bold mb-2">URL Shortener</h2>
+        <p class="text-slate-600 dark:text-slate-300">Use a free API to create short links. Copy with one click.</p>
+      </div>
+
+      <div class="reveal grid lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-white dark:bg-slate-800 shadow-soft">
+          <label class="block text-sm font-medium mb-2">Paste URL</label>
+          <div class="flex gap-3">
+            <input id="longUrl" type="url" placeholder="https://example.com/very/long/url" class="flex-1 rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-3 py-2">
+            <button id="shortenBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand text-white hover:bg-brand-dark"><i data-lucide="scissors"></i>Shorten</button>
+          </div>
+          <p id="shortErr" class="mt-2 text-sm text-rose-600 hidden"></p>
+          <div id="shortResult" class="mt-4 hidden">
+            <label class="block text-sm font-medium mb-2">Short URL</label>
+            <div class="relative">
+              <input id="shortUrl" type="text" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-transparent px-3 py-3 pr-24" readonly>
+              <div class="absolute inset-y-0 right-2 flex items-center gap-2">
+                <span id="shortCount" class="text-xs px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-700">0 times</span>
+                <button id="copyShort" class="p-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-700" aria-label="Copy"><i data-lucide="clipboard"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-white dark:bg-slate-800 shadow-soft">
+          <h3 class="font-semibold mb-3">History</h3>
+          <ul id="history" class="space-y-2 text-sm"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Footer -->
+  <section id="about" class="py-16 bg-slate-50 dark:bg-slate-800/30">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="reveal grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-bold mb-2">About this site</h2>
+          <p class="text-slate-600 dark:text-slate-300">This is a modern, responsive toolkit built with Tailwind CSS and vanilla JavaScript. It runs entirely on the client, preserving your privacy.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-white dark:bg-slate-800 shadow-soft">
+          <ul class="space-y-2 text-sm">
+            <li class="flex items-center gap-2"><i data-lucide="badge-check" class="text-emerald-500"></i> No accounts required</li>
+            <li class="flex items-center gap-2"><i data-lucide="bolt" class="text-amber-500"></i> Fast and mobile-friendly</li>
+            <li class="flex items-center gap-2"><i data-lucide="sparkles" class="text-sky-500"></i> Open to enhancements</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800">
+    <div class="mx-auto max-w-6xl px-4 py-8 text-sm flex flex-col md:flex-row items-center justify-between gap-3">
+      <p>
+        Created by <strong>The Kingsmaker @thekingsmakers</strong>
+        • Twitter: <a class="text-brand hover:underline" href="https://twitter.com/thekingsmakers" target="_blank" rel="noopener">@thekingsmakers</a>
+        • Website: <a class="text-brand hover:underline" href="https://thekingsmakers.org" target="_blank" rel="noopener">thekingsmakers.org</a>
+      </p>
+      <p class="text-slate-500">© <span id="year"></span> Kingsmaker Tools</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

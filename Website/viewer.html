@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kingsmaker Card</title>
+  <meta name="description" content="Viewer for Kingsmaker Custom Card QR">
+  <meta name="theme-color" content="#0ea5e9">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'media' }
+  </script>
+</head>
+<body class="min-h-screen bg-white text-slate-800 dark:bg-slate-900 dark:text-slate-100">
+  <div class="mx-auto max-w-xl px-4 py-10">
+    <a href="./" class="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"><span>←</span><span>Back</span></a>
+    <div id="card" class="mt-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-800/60 shadow">
+      <div id="hero" class="h-28 w-full rounded-t-2xl"></div>
+      <div class="p-6">
+        <div class="flex items-center gap-4">
+          <img id="logo" class="w-14 h-14 rounded-xl object-cover border border-slate-200 dark:border-slate-700 hidden" alt="logo">
+          <div>
+            <h1 id="title" class="text-xl font-bold"></h1>
+            <p id="subtitle" class="text-slate-600 dark:text-slate-300 text-sm"></p>
+          </div>
+        </div>
+        <ul id="fields" class="mt-5 space-y-2"></ul>
+        <div class="mt-6 grid grid-cols-2 gap-3">
+          <button id="copyAll" class="px-4 py-2 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900">Copy All</button>
+          <button id="shareBtn" class="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700">Share</button>
+        </div>
+      </div>
+    </div>
+    <p class="mt-6 text-xs text-slate-500">Created by <strong>The Kingsmaker @thekingsmakers</strong> • <a class="text-sky-500 hover:underline" href="https://twitter.com/thekingsmakers" target="_blank" rel="noopener">@thekingsmakers</a> • <a class="text-sky-500 hover:underline" href="https://thekingsmakers.org" target="_blank" rel="noopener">thekingsmakers.org</a></p>
+  </div>
+  <script>
+    function decodeDataParam() {
+      const u = new URL(location.href);
+      const q = u.searchParams.get('data');
+      if (!q) return null;
+      try {
+        const b = atob(decodeURIComponent(q));
+        const json = decodeURIComponent(Array.prototype.map.call(b, function(c){return '%'+('00'+c.charCodeAt(0).toString(16)).slice(-2)}).join(''));
+        return JSON.parse(json);
+      } catch (e) { return null; }
+    }
+    function createField(label, value, accent) {
+      const li = document.createElement('li');
+      li.className = 'flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/60';
+      const left = document.createElement('div');
+      left.className = 'min-w-0';
+      const l = document.createElement('div');
+      l.className = 'text-xs uppercase tracking-wide text-slate-500';
+      l.textContent = label;
+      const v = document.createElement('div');
+      v.className = 'font-medium truncate';
+      v.textContent = value;
+      left.appendChild(l);
+      left.appendChild(v);
+      const copy = document.createElement('button');
+      copy.className = 'text-xs px-2 py-1 rounded-md text-white';
+      copy.style.backgroundColor = accent;
+      copy.textContent = 'Copy';
+      copy.addEventListener('click', async ()=>{
+        try{ await navigator.clipboard.writeText(value); copy.textContent='Copied'; setTimeout(()=>copy.textContent='Copy',700);}catch{}
+      });
+      li.appendChild(left);
+      li.appendChild(copy);
+      return li;
+    }
+    function render() {
+      const data = decodeDataParam();
+      const title = document.getElementById('title');
+      const subtitle = document.getElementById('subtitle');
+      const hero = document.getElementById('hero');
+      const logo = document.getElementById('logo');
+      const fields = document.getElementById('fields');
+      const copyAll = document.getElementById('copyAll');
+      const shareBtn = document.getElementById('shareBtn');
+      if (!data) {
+        title.textContent = 'Invalid data';
+        subtitle.textContent = 'No card payload found.';
+        return;
+      }
+      const accent = data.accent || '#0ea5e9';
+      hero.style.background = `linear-gradient(135deg, ${accent} 0%, ${accent} 60%, rgba(14,165,233,0.2) 100%)`;
+      title.textContent = data.title || 'Card';
+      subtitle.textContent = data.subtitle || '';
+      if (data.logo) { logo.src = data.logo; logo.classList.remove('hidden'); }
+      fields.innerHTML = '';
+      (data.fields || []).forEach(f => fields.appendChild(createField(f.label, f.value, accent)));
+      copyAll.addEventListener('click', async ()=>{
+        const text = `${title.textContent}\n${subtitle.textContent}\n` + (data.fields||[]).map(f=>`${f.label}: ${f.value}`).join('\n');
+        try{ await navigator.clipboard.writeText(text); copyAll.textContent='Copied'; setTimeout(()=>copyAll.textContent='Copy All',700);}catch{}
+      });
+      shareBtn.addEventListener('click', async ()=>{
+        const text = `${title.textContent}\n${subtitle.textContent}\n` + (data.fields||[]).map(f=>`${f.label}: ${f.value}`).join('\n');
+        try{
+          if (navigator.share) await navigator.share({ title: data.title||'Card', text });
+          else await navigator.clipboard.writeText(text);
+        } catch {}
+      });
+    }
+    document.addEventListener('DOMContentLoaded', render);
+  </script>
+</body>
+</html>
